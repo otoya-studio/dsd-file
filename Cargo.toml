@@ -1,0 +1,29 @@
+[package]
+name = "dsd-file"
+authors = ["Ben Braun (otoya)"]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.87"
+license = "MIT OR Apache-2.0"
+description = "Streaming reader for DSD audio files (DSF and DSDIFF, plain or DST-compressed) with one output layout for both"
+repository = "https://github.com/otoya-studio/dsd-file"
+readme = "README.md"
+keywords = ["dsd", "dsf", "dsdiff", "dff", "audio"]
+categories = ["multimedia::audio", "parser-implementations"]
+publish = true
+
+[features]
+write = []
+
+[dependencies]
+
+[dev-dependencies]
+dsd-file = { path = ".", features = ["write"] }
+
+[lints.rust]
+missing_docs = "warn"
+unsafe_code = "forbid"
+
+[[bench]]
+name = "throughput"
+harness = false
